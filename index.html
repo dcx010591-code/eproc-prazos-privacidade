@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade — eproc Prazos</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 5rem;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #14263c; background: #ffffff;
+  }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .4rem; }
+  h2 { font-size: 1.1rem; margin: 2.2rem 0 .6rem; }
+  .data { color: #6b7280; font-size: .9rem; margin-bottom: 2rem; }
+  .destaque {
+    border-left: 3px solid #c8862a; padding: .1rem 0 .1rem 1rem; margin: 1.5rem 0;
+  }
+  footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: .9rem; }
+  a { color: #14263c; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8eaed; background: #14263c; }
+    a { color: #e8eaed; }
+    .data, footer { color: #9aa4b2; }
+    footer { border-top-color: #2a3d57; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Política de Privacidade — eproc Prazos</h1>
+<p class="data">Última atualização: 14 de agosto de 2026</p>
+
+<div class="destaque">
+  <p>A extensão <strong>eproc Prazos</strong> não coleta, não transmite e não armazena
+  dados fora do computador em que está instalada.</p>
+</div>
+
+<h2>O que a extensão acessa</h2>
+<p>Enquanto o usuário está autenticado no eproc do Tribunal Regional Federal da 6ª
+Região, a extensão lê o conteúdo das páginas de processos e das sentenças a que
+esse usuário já tem acesso, para calcular prazos e extrair dados do benefício.
+Ela não realiza login, não assina, não peticiona e não movimenta processo.</p>
+
+<h2>Onde os dados ficam</h2>
+<p>Exclusivamente no navegador do usuário, através da API
+<code>chrome.storage.local</code>. Não há servidor, banco de dados remoto, conta de
+usuário ou serviço de terceiros. Nenhum dado é enviado a modelos de inteligência
+artificial — a análise da sentença é feita por regras, dentro do próprio
+navegador. Nenhum dado é sincronizado com a conta Google.</p>
+
+<h2>Compartilhamento</h2>
+<p>Não há. Os dados nunca saem do dispositivo, exceto se o próprio usuário exportar
+o relatório em CSV ou PDF. Esses arquivos ficam sob controle exclusivo dele e podem
+conter nome, CPF e conteúdo de sentença — devem ser tratados com o mesmo cuidado
+de qualquer peça processual.</p>
+
+<h2>Dados sensíveis</h2>
+<p>Sentenças previdenciárias podem conter informação de saúde. Essa informação é
+processada localmente, apenas para exibição ao próprio advogado responsável pelo
+processo, e em nenhuma hipótese é transmitida para fora do dispositivo.</p>
+
+<h2>Exclusão</h2>
+<p>Remover a extensão em <code>chrome://extensions</code> apaga todos os dados
+armazenados. O botão <strong>Limpar dados</strong>, no painel da extensão, faz o
+mesmo sem desinstalar.</p>
+
+<h2>Alterações desta política</h2>
+<p>Mudanças serão publicadas nesta mesma página, com atualização da data acima.</p>
+
+<h2>Contato</h2>
+<p><a href="mailto:dcx010591@gmail.com">dcx010591@gmail.com</a></p>
+
+<footer>
+  eproc Prazos — extensão de uso interno para acompanhamento de prazos judiciais.
+</footer>
+
+</body>
+</html>
