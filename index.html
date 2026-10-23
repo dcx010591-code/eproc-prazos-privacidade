@@ -28,13 +28,16 @@
 </style>
 </head>
 <body>
-
 <h1>Política de Privacidade — eproc Prazos</h1>
-<p class="data">Última atualização: 14 de agosto de 2026</p>
+<p class="data">Última atualização: 23 de outubro de 2026</p>
 
 <div class="destaque">
-  <p>A extensão <strong>eproc Prazos</strong> não coleta, não transmite e não armazena
-  dados fora do computador em que está instalada.</p>
+  <p>A extensão <strong>eproc Prazos</strong> é somente leitura e trabalha dentro do
+  navegador em que está instalada. Só duas coisas saem deste computador, e as duas
+  dependem de autorização do usuário: a consulta ao DJEN, que leva o
+  <strong>número e a UF da OAB do próprio usuário</strong> e o período consultado, e,
+  se ele ligar o vínculo com o AdvBox, as tarefas que mandar criar na conta do
+  escritório, que levam <strong>dado de processo</strong>.</p>
 </div>
 
 <h2>O que a extensão acessa</h2>
@@ -43,28 +46,97 @@ Região, a extensão lê o conteúdo das páginas de processos e das sentenças 
 esse usuário já tem acesso, para calcular prazos e extrair dados do benefício.
 Ela não realiza login, não assina, não peticiona e não movimenta processo.</p>
 
+<h2>O que sai deste computador</h2>
+<p>Duas coisas, as duas mediante autorização e as duas sob permissão opcional que não
+vem concedida na instalação.</p>
+<p><strong>A primeira</strong> é a consulta ao <strong>Diário de Justiça
+Eletrônico Nacional</strong>. A tela <em>Conferência do DJEN</em> pergunta à API pública
+do Conselho Nacional de Justiça, em <code>https://comunicaapi.pje.jus.br</code>, o que
+foi publicado para uma OAB dentro de um período. O que viaja nessa requisição é
+<strong>o número e a UF da OAB e as duas datas do período</strong> — nada além disso.
+Nenhum dado de cliente, de processo, de sentença ou de documento sai daqui: a lista de
+prazos em aberto do eproc é lida no próprio navegador, e o cruzamento entre as duas
+listas é feito neste computador.</p>
+<p>Esse acesso é uma <strong>permissão opcional</strong> e não vem concedida na
+instalação. O Chrome só a pede no primeiro clique dentro daquela tela, de modo que
+quem nunca abre a tela nunca a concede. A própria tela traz o botão <strong>Revogar o
+acesso ao CNJ</strong>, e a revogação também pode ser feita em
+<code>chrome://extensions</code>. Revogada a permissão, nenhuma consulta é possível.</p>
+<p><strong>A segunda é o vínculo com o AdvBox</strong>, e esta leva dado de processo —
+está dito aqui sem rodeio. A tela <em>Fila de tarefas</em> transforma os prazos coletados
+em tarefas com responsável; se o usuário ligar o vínculo e mandar criar, a extensão fala
+com <code>https://app.advbox.com.br</code> e envia, por tarefa: <strong>o número do
+processo, o nome do cliente, a data final do prazo e o trecho da intimação ou da sentença
+que originou a tarefa</strong>. Envia também <strong>o CPF do cliente</strong> na situação
+em que o número do processo não corresponde a nenhum cadastro e é preciso localizá-lo pela
+outra ponta.</p>
+<p>O destino não é um terceiro: é a conta do próprio escritório no AdvBox, o sistema de
+gestão onde esses mesmos dados já estão cadastrados. Nada vai para serviço de análise, de
+publicidade ou de inteligência artificial, e não há servidor nosso no meio. O envio é
+sempre um <strong>clique explícito</strong> sobre uma lista que o usuário acabou de
+conferir, nunca efeito de abrir a tela — a API do AdvBox não apaga tarefa criada, e por
+isso o engano não teria desfazer. O <strong>token</strong> de acesso é digitado pelo
+usuário, fica em <code>chrome.storage.local</code> e pode ser apagado na mesma tela, que
+também traz o botão de revogar o acesso. <strong>Sem o vínculo a extensão funciona
+inteira</strong>: a fila continua sendo montada e exportada em CSV.</p>
+<p>A tela do DJEN aponta <strong>ausência</strong>, não prazo: ela diz que o DJEN publicou algo
+em um processo que não está na lista de prazos em aberto do eproc. A data mostrada é a
+de disponibilização no diário — a extensão não calcula prazo a partir do diário e não
+substitui a conferência do advogado.</p>
+
+<h2>Avisos na tela deste computador</h2>
+<p>A extensão mostra, no próprio ícone, quantos prazos pedem atenção hoje, e pinta a
+borda das linhas da lista de prazos em aberto do eproc com a cor da urgência. As duas
+coisas são calculadas e desenhadas neste navegador, com o que já está em
+<code>chrome.storage.local</code>, e não transmitem nada; a pintura da lista é só
+visual e não altera o texto da página.</p>
+<p>Se o usuário ligar, a extensão também mostra um <strong>aviso na área de
+trabalho</strong>, no máximo duas vezes por dia útil. Isso usa a permissão
+<code>notifications</code>, que é <strong>opcional</strong>: não vem concedida na
+instalação, é pedida no clique de <em>Ligar avisos</em> na tela do fechamento do dia e
+é revogada no mesmo botão. O aviso é montado neste computador e não sai dele; traz
+apenas o <strong>número do processo e a situação do prazo</strong>, nunca o nome do
+cliente, porque notificações podem aparecer em tela compartilhada e na tela de
+bloqueio.</p>
+
 <h2>Onde os dados ficam</h2>
 <p>Exclusivamente no navegador do usuário, através da API
-<code>chrome.storage.local</code>. Não há servidor, banco de dados remoto, conta de
-usuário ou serviço de terceiros. Nenhum dado é enviado a modelos de inteligência
-artificial — a análise da sentença é feita por regras, dentro do próprio
-navegador. Nenhum dado é sincronizado com a conta Google.</p>
+<code>chrome.storage.local</code>: o resultado da última coleta, o estado do lote em
+andamento, se a tela do DJEN for usada o número e a UF da OAB, e se o vínculo com o
+AdvBox for ligado o token de acesso digitado pelo usuário — os dois últimos guardados
+apenas para não serem redigitados —, além de quatro registros de apoio: se o destaque de cor na
+lista está ligado, a cor calculada para cada prazo dessa lista, quais avisos do dia já
+foram mostrados e quantas linhas da lista de hoje foram lidas. Não há servidor nosso, banco de dados remoto nem conta de
+usuário. Nada é sincronizado com a conta Google. Nenhum dado é enviado a modelos de
+inteligência artificial — a análise da sentença é feita por regras, dentro do próprio
+navegador, sem chave de API.</p>
 
 <h2>Compartilhamento</h2>
-<p>Não há. Os dados nunca saem do dispositivo, exceto se o próprio usuário exportar
-o relatório em CSV ou PDF. Esses arquivos ficam sob controle exclusivo dele e podem
-conter nome, CPF e conteúdo de sentença — devem ser tratados com o mesmo cuidado
-de qualquer peça processual.</p>
+<p>Além da consulta ao DJEN, que leva somente OAB e período a um órgão público, e das
+tarefas que o usuário manda criar na conta do próprio escritório no AdvBox, as duas
+descritas acima, não há compartilhamento: o restante do teor dos autos e o dispositivo
+da sentença permanecem em <code>chrome.storage.local</code>, neste computador. O usuário pode
+exportar o relatório em CSV ou PDF; esses arquivos ficam sob controle exclusivo dele e
+podem conter nome, CPF e conteúdo de sentença — devem ser tratados com o mesmo cuidado
+de qualquer peça processual. O usuário também pode copiar a lista de prazos em texto,
+para colar onde quiser: o texto não leva o nome do cliente a menos que ele marque essa
+opção, e nunca leva CPF ou CNPJ.</p>
 
 <h2>Dados sensíveis</h2>
 <p>Sentenças previdenciárias podem conter informação de saúde. Essa informação é
 processada localmente, apenas para exibição ao próprio advogado responsável pelo
-processo, e em nenhuma hipótese é transmitida para fora do dispositivo.</p>
+processo. A consulta ao CNJ leva apenas a OAB e o período. O único outro destino é o
+AdvBox do próprio escritório, e só com o vínculo ligado: o trecho que originou cada
+tarefa vai junto com ela e pode conter informação de saúde quando a tarefa nasce de um
+laudo ou de uma perícia. O usuário vê cada trecho na fila antes de mandar criar.</p>
 
 <h2>Exclusão</h2>
 <p>Remover a extensão em <code>chrome://extensions</code> apaga todos os dados
-armazenados. O botão <strong>Limpar dados</strong>, no painel da extensão, faz o
-mesmo sem desinstalar.</p>
+armazenados, inclusive a OAB e o token do AdvBox. Sem desinstalar, o token pode ser
+apagado na tela <em>Fila de tarefas</em>, e a própria extensão limpa a memória de
+trabalho todo dia, guardando só o arquivo em CSV dos últimos 30 dias. Tarefas já criadas
+no AdvBox ficam na conta do escritório e se apagam lá: a API do AdvBox não deixa a
+extensão apagá-las.</p>
 
 <h2>Alterações desta política</h2>
 <p>Mudanças serão publicadas nesta mesma página, com atualização da data acima.</p>
