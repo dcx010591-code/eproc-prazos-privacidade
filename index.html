@@ -29,7 +29,7 @@
 </head>
 <body>
 <h1>Política de Privacidade — eproc Prazos</h1>
-<p class="data">Última atualização: 23 de outubro de 2026</p>
+<p class="data">Última atualização: 24 de dezembro de 2026</p>
 
 <div class="destaque">
   <p>A extensão <strong>eproc Prazos</strong> é somente leitura e trabalha dentro do
@@ -101,15 +101,27 @@ bloqueio.</p>
 
 <h2>Onde os dados ficam</h2>
 <p>Exclusivamente no navegador do usuário, através da API
-<code>chrome.storage.local</code>: o resultado da última coleta, o estado do lote em
-andamento, se a tela do DJEN for usada o número e a UF da OAB, e se o vínculo com o
-AdvBox for ligado o token de acesso digitado pelo usuário — os dois últimos guardados
-apenas para não serem redigitados —, além de quatro registros de apoio: se o destaque de cor na
-lista está ligado, a cor calculada para cada prazo dessa lista, quais avisos do dia já
-foram mostrados e quantas linhas da lista de hoje foram lidas. Não há servidor nosso, banco de dados remoto nem conta de
+<code>chrome.storage.local</code>:</p>
+<ul>
+  <li>a coleta do dia, com o que foi lido dos processos e das sentenças, e o lote em
+  andamento;</li>
+  <li>o CSV das coletas dos últimos 30 dias arquivados, com processo, cliente, prazo e
+  resumo;</li>
+  <li>o histórico de quando cada prazo entrou e saiu da lista do eproc;</li>
+  <li>os processos da lista de depósitos judiciais com saldo (RPV e precatório), se o
+  usuário mandar ler essa lista;</li>
+  <li>o registro das tarefas já enviadas ao AdvBox, para não repeti-las;</li>
+  <li>o número e a UF da OAB, se a tela do DJEN for usada;</li>
+  <li>o token do AdvBox digitado pelo usuário e o nome e o código das pessoas e dos
+  modelos de tarefa dessa conta, se o vínculo for ligado;</li>
+  <li>preferências de exibição e de avisos, a cor calculada para cada prazo, quais avisos
+  do dia já foram mostrados e quantas linhas da lista de hoje foram lidas.</li>
+</ul>
+<p>Não há servidor nosso, banco de dados remoto nem conta de
 usuário. Nada é sincronizado com a conta Google. Nenhum dado é enviado a modelos de
 inteligência artificial — a análise da sentença é feita por regras, dentro do próprio
-navegador, sem chave de API.</p>
+navegador, sem chave de API. As duas comunicações externas, com o CNJ e com o AdvBox,
+usam conexão criptografada (HTTPS).</p>
 
 <h2>Compartilhamento</h2>
 <p>Além da consulta ao DJEN, que leva somente OAB e período a um órgão público, e das
@@ -122,6 +134,14 @@ de qualquer peça processual. O usuário também pode copiar a lista de prazos e
 para colar onde quiser: o texto não leva o nome do cliente a menos que ele marque essa
 opção, e nunca leva CPF ou CNPJ.</p>
 
+<h2>Uso limitado dos dados</h2>
+<p>O uso das informações recebidas das APIs do Google segue a
+<a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Política de
+Dados do Usuário da Chrome Web Store</a>, inclusive os requisitos de Uso Limitado
+(<em>Limited Use</em>). Os dados servem só para acompanhar os prazos do próprio usuário.
+Não são vendidos, não são usados para publicidade nem para avaliar crédito, e nós não os
+recebemos nem os lemos.</p>
+
 <h2>Dados sensíveis</h2>
 <p>Sentenças previdenciárias podem conter informação de saúde. Essa informação é
 processada localmente, apenas para exibição ao próprio advogado responsável pelo
@@ -133,8 +153,9 @@ laudo ou de uma perícia. O usuário vê cada trecho na fila antes de mandar cri
 <h2>Exclusão</h2>
 <p>Remover a extensão em <code>chrome://extensions</code> apaga todos os dados
 armazenados, inclusive a OAB e o token do AdvBox. Sem desinstalar, o token pode ser
-apagado na tela <em>Fila de tarefas</em>, e a própria extensão limpa a memória de
-trabalho todo dia, guardando só o arquivo em CSV dos últimos 30 dias. Tarefas já criadas
+apagado na tela <em>Fila de tarefas</em>. A própria extensão limpa todo dia a coleta do
+dia anterior, deixando o CSV dos últimos 30 dias arquivados; o histórico dos prazos, a
+lista de RPV e o registro de tarefas enviadas ficam até a extensão ser removida. Tarefas já criadas
 no AdvBox ficam na conta do escritório e se apagam lá: a API do AdvBox não deixa a
 extensão apagá-las.</p>
 
@@ -145,7 +166,7 @@ extensão apagá-las.</p>
 <p><a href="mailto:dcx010591@gmail.com">dcx010591@gmail.com</a></p>
 
 <footer>
-  eproc Prazos — extensão de uso interno para acompanhamento de prazos judiciais.
+  eproc Prazos — extensão para acompanhamento de prazos judiciais.
 </footer>
 
 </body>
